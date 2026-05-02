@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasrat Abid — Data Analytics & Meta Ads Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f2eb;
+    --accent: #1877f2;
+    --accent2: #e8340a;
+    --gold: #c9a84c;
+    --mid: #6b6b7a;
+    --light: #e8e5de;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(245, 242, 235, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,10,15,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -2rem; right: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 16vw, 18rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(10,10,15,0.06);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: var(--paper);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; color: var(--mid);
+    max-width: 460px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 2rem;
+    border-radius: 0.3rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; transition: transform 0.2s, background 0.2s;
+    border: 2px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 2rem; border: 2px solid var(--ink);
+    border-radius: 0.3rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; transition: transform 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { background: var(--light); transform: translateY(-2px); }
+
+  /* ─── HERO STATS ─── */
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--light);
+    border-radius: 0.75rem;
+    padding: 1.75rem 1.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(10,10,15,0.08); }
+  .stat-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+  }
+  .stat-card.accent2::after { background: var(--accent2); }
+  .stat-card.gold::after { background: var(--gold); }
+  .stat-card.green::after { background: #4ade80; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; line-height: 1;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--mid); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-sub { font-size: 0.72rem; color: var(--mid); margin-top: 0.25rem; font-family: 'DM Mono', monospace; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 3rem; position: relative; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .section-desc { font-size: 1rem; color: var(--mid); max-width: 540px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* ─── CASE STUDY ─── */
+  #work { background: var(--ink); color: var(--paper); }
+  #work .section-label { color: var(--gold); }
+  #work .section-title { color: var(--paper); }
+  #work .section-desc { color: rgba(245,242,235,0.6); }
+
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .case-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .case-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .case-tag {
+    display: inline-block;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+    padding: 0.25rem 0.7rem; border-radius: 2rem;
+    background: rgba(24,119,242,0.25); color: #7bb8ff;
+    margin-bottom: 1.2rem;
+  }
+  .case-tag.orange { background: rgba(232,52,10,0.25); color: #ff8c6b; }
+  .case-tag.gold { background: rgba(201,168,76,0.25); color: var(--gold); }
+  .case-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.03em; margin-bottom: 0.75rem; color: var(--paper); }
+  .case-desc { font-size: 0.88rem; color: rgba(245,242,235,0.55); line-height: 1.65; margin-bottom: 1.5rem; }
+  .case-metrics { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .metric { }
+  .metric-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--paper); }
+  .metric-key { font-size: 0.68rem; color: rgba(245,242,235,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ─── SERVICES ─── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    border: 1px solid var(--light);
+    border-radius: 0.75rem; padding: 2rem;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    background: white;
+  }
+  .service-card:hover { border-color: var(--accent); box-shadow: 0 12px 32px rgba(24,119,242,0.1); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.03em; margin-bottom: 0.6rem; }
+  .service-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.65; }
+
+  /* ─── DASHBOARD SHOWCASE ─── */
+  .dashboard-section { background: #f0f0f8; }
+  .dashboard-frame {
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid var(--light);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(10,10,15,0.1);
+  }
+  .dash-topbar {
+    background: var(--ink);
+    padding: 0.75rem 1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dash-content { padding: 2rem; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .kpi-box {
+    background: var(--paper);
+    border-radius: 0.6rem; padding: 1.25rem 1rem;
+    border: 1px solid var(--light);
+  }
+  .kpi-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--ink); }
+  .kpi-lbl { font-size: 0.72rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .chart-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  .chart-box {
+    background: var(--paper);
+    border-radius: 0.6rem; padding: 1.25rem;
+    border: 1px solid var(--light);
+  }
+  .chart-title { font-size: 0.8rem; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+
+  .bar-chart { display: flex; align-items: flex-end; gap: 0.5rem; height: 100px; }
+  .bar {
+    flex: 1; border-radius: 4px 4px 0 0;
+    background: var(--accent);
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    animation: growBar 0.8s ease both;
+  }
+  .bar:nth-child(2) { animation-delay: 0.1s; background: var(--accent2); }
+  .bar:nth-child(3) { animation-delay: 0.2s; }
+  .bar:nth-child(4) { animation-delay: 0.3s; background: var(--gold); }
+  .bar:nth-child(5) { animation-delay: 0.4s; }
+  .bar:nth-child(6) { animation-delay: 0.5s; background: var(--accent2); }
+  .bar:hover { opacity: 1; }
+
+  .donut-wrap { display: flex; align-items: center; justify-content: center; height: 120px; }
+  svg.donut { width: 110px; height: 110px; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-item {
+    background: white; border: 1px solid var(--light);
+    border-radius: 0.6rem; padding: 1rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .skill-name { font-size: 0.88rem; font-weight: 500; }
+  .skill-bar-wrap { width: 80px; height: 6px; background: var(--light); border-radius: 3px; overflow: hidden; }
+  .skill-bar { height: 100%; background: var(--accent); border-radius: 3px; animation: growWidth 1s ease both; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--ink); color: var(--paper); text-align: center; }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-desc { color: rgba(245,242,235,0.55); margin: 0 auto 2.5rem; }
+  .contact-email {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--paper); }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; }
+  .contact-link {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,242,235,0.5); text-decoration: none;
+    border-bottom: 1px solid rgba(245,242,235,0.2);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-link-card {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem; font-weight: 500;
+    color: rgba(245,242,235,0.85);
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .contact-link-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12) !important; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 1.5rem 3rem;
+    background: #050508;
+    color: rgba(245,242,235,0.3);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px; background: var(--light);
+    margin: 0;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    background: var(--accent); color: white;
+    padding: 0.6rem 0; overflow: hidden;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ticker-track {
+    display: flex; width: max-content;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item { padding: 0 3rem; white-space: nowrap; }
+  .ticker-sep { opacity: 0.5; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes growBar {
+    from { height: 0; }
+  }
+  @keyframes growWidth {
+    from { width: 0; }
+  }
+
+  /* ─── META ADS PROJECT ─── */
+  #metaads { background: #0d0e14; color: var(--paper); }
+  #metaads .section-label { color: #4ade80; }
+  #metaads .section-title { color: var(--paper); }
+  #metaads .section-desc { color: rgba(245,242,235,0.5); }
+
+  .meta-funnel {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.06);
+    border-radius: 1rem; overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .funnel-step {
+    background: rgba(255,255,255,0.03);
+    padding: 1.6rem 1.2rem; text-align: center;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .funnel-step:hover { background: rgba(255,255,255,0.07); }
+  .funnel-step::after {
+    content: '›'; position: absolute; right: -6px; top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.15); font-size: 1.4rem; z-index: 1;
+  }
+  .funnel-step:last-child::after { display: none; }
+  .funnel-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .funnel-lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; font-family: 'DM Mono', monospace; }
+  .funnel-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--paper); line-height: 1; }
+  .funnel-sub { font-size: 0.7rem; color: rgba(255,255,255,0.3); margin-top: 0.3rem; }
+
+  .meta-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+  .meta-hero-card {
+    background: linear-gradient(140deg, #1877f2 0%, #0c4aad 100%);
+    border-radius: 1rem; padding: 2.5rem;
+    position: relative; overflow: hidden; min-height: 300px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-hero-card::before {
+    content: ''; position: absolute; bottom: -2rem; right: -2rem;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .meta-hero-card::after {
+    content: ''; position: absolute; bottom: 2rem; right: 2rem;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .meta-hero-eyebrow { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.55); margin-bottom: 0.4rem; font-family: 'DM Mono', monospace; }
+  .meta-hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: 0.03em; line-height: 1.05; color: white; margin-bottom: 0.4rem; }
+  .meta-hero-co { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+  .meta-mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; position: relative; z-index: 1; }
+  .mini-kpi { background: rgba(255,255,255,0.13); border-radius: 0.5rem; padding: 0.8rem 1rem; }
+  .mini-kpi-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; }
+  .mini-kpi-key { font-size: 0.65rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.07em; }
+
+  .meta-detail-stack { display: flex; flex-direction: column; gap: 1rem; }
+  .meta-dcard {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.75rem; padding: 1.25rem 1.4rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .meta-dcard:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.16); }
+  .meta-dcard-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.35); margin-bottom: 0.75rem; font-family: 'DM Mono', monospace; }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.83rem; }
+  .meta-row:last-child { border-bottom: none; }
+  .meta-row-k { color: rgba(255,255,255,0.45); }
+  .meta-row-v { font-family: 'DM Mono', monospace; font-size: 0.78rem; font-weight: 500; color: var(--paper); }
+  .meta-row-v.g { color: #4ade80; }
+  .meta-row-v.b { color: #60a5fa; }
+  .meta-row-v.gold { color: var(--gold); }
+
+  .campaign-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .c-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0.75rem; padding: 1.25rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .c-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-3px); }
+  .c-card-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.3); margin-bottom: 0.6rem; font-family: 'DM Mono', monospace; }
+  .c-card-name { font-weight: 600; font-size: 0.88rem; color: var(--paper); margin-bottom: 0.5rem; }
+  .c-card-stat { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+  .c-status { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; margin-top: 0.6rem; }
+  .c-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .c-dot.active { background: #4ade80; box-shadow: 0 0 0 2px rgba(74,222,128,0.2); }
+  .c-dot.paused { background: var(--gold); }
+
+  /* ─── RESPONSIVE ADDITIONS ─── */
+  @media (max-width: 900px) {
+    .meta-grid { grid-template-columns: 1fr; }
+    .meta-funnel { grid-template-columns: 1fr 1fr; }
+    .funnel-step::after { display: none; }
+    .campaign-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .meta-funnel { grid-template-columns: 1fr 1fr; }
+    .campaign-cards { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-bg-text { font-size: 5rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .chart-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nasrat Abid</a>
+  <ul class="nav-links">
+    <li><a href="#metaads">Meta Ads Project</a></li>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:64px;">
+  <div class="ticker-track">
+    <span class="ticker-item">Meta Ads Expert <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Google Ads Specialist <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">2M+ Impressions Delivered <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">PKR 89K+ Ad Spend Managed <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Real Estate Marketing <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">International Lead Generation <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">ROI Scaling & Funnel Optimization <span class="ticker-sep">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Meta Ads Expert <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Google Ads Specialist <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">2M+ Impressions Delivered <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">PKR 89K+ Ad Spend Managed <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Real Estate Marketing <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">International Lead Generation <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">ROI Scaling & Funnel Optimization <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span> Available for Projects
+    </div>
+    <h1>
+      Data Analytics<br>
+      &amp; <em>Meta Ads</em><br>
+      Specialist
+    </h1>
+    <p class="hero-sub">
+      I'm Nasrat Abid — recently at LMAR Marketing Real Estate as Data Analytics & Digital Marketing / Meta Ads Specialist. I build high-ROI campaigns, track performance in Power BI, and scale real estate brands through data-driven advertising.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View Case Studies</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">3M+</div>
+      <div class="stat-label">Total Impressions</div>
+      <div class="stat-sub">Across 18 campaigns</div>
+    </div>
+    <div class="stat-card accent2">
+      <div class="stat-number">2M+</div>
+      <div class="stat-label">Total Reach</div>
+      <div class="stat-sub">Unique accounts</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-number">₨0.94</div>
+      <div class="stat-label">Avg Cost / Result</div>
+      <div class="stat-sub">PKR — highly efficient</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-number">18+</div>
+      <div class="stat-label">Active Campaigns</div>
+      <div class="stat-sub">Meta Ads Manager</div>
+    </div>
+  </div>
+
+  <div class="hero-bg-text">ADS</div>
+</section>
+
+<!-- ════ META ADS PROJECT ════ -->
+<section id="metaads">
+  <div class="section-label">Featured Meta Ads Project</div>
+  <div class="section-title">LMAR Real Estate —<br>Full Campaign Report</div>
+  <p class="section-desc">End-to-end Meta Ads management for LMAR Marketing Real Estate Company, Peshawar. From campaign architecture to Power BI reporting — every rupee tracked.</p>
+
+  <!-- FUNNEL BAR -->
+  <div class="meta-funnel">
+    <div class="funnel-step">
+      <div class="funnel-icon">💰</div>
+      <div class="funnel-lbl">Ad Spend</div>
+      <div class="funnel-val">₨89K</div>
+      <div class="funnel-sub">Total PKR invested</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">👁️</div>
+      <div class="funnel-lbl">Impressions</div>
+      <div class="funnel-val">3M+</div>
+      <div class="funnel-sub">Total views delivered</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">📡</div>
+      <div class="funnel-lbl">Reach</div>
+      <div class="funnel-val">2M+</div>
+      <div class="funnel-sub">Unique accounts</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">⚡</div>
+      <div class="funnel-lbl">Results</div>
+      <div class="funnel-val">2M+</div>
+      <div class="funnel-sub">Engagements & reach</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">🎯</div>
+      <div class="funnel-lbl">Cost / Result</div>
+      <div class="funnel-val">₨0.94</div>
+      <div class="funnel-sub">Avg across all campaigns</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="meta-grid">
+    <!-- Hero card -->
+    <div class="meta-hero-card">
+      <div>
+        <div class="meta-hero-eyebrow">Meta Ads Manager · Account #2578389249017903</div>
+        <div class="meta-hero-title">LMAR Marketing<br>Real Estate Co.</div>
+        <div class="meta-hero-co">📍 Peshawar, Pakistan · Opportunity Score: 86/100</div>
+      </div>
+      <div class="meta-mini-kpis">
+        <div class="mini-kpi"><div class="mini-kpi-val">18+</div><div class="mini-kpi-key">Active Campaigns</div></div>
+        <div class="mini-kpi"><div class="mini-kpi-val">86</div><div class="mini-kpi-key">Opp. Score</div></div>
+        <div class="mini-kpi"><div class="mini-kpi-val">2.31</div><div class="mini-kpi-key">Avg Frequency</div></div>
+        <div class="mini-kpi"><div class="mini-kpi-val">877K</div><div class="mini-kpi-key">Reach · Mar 2026</div></div>
+      </div>
+    </div>
+
+    <!-- Detail stack -->
+    <div class="meta-detail-stack">
+      <div class="meta-dcard">
+        <div class="meta-dcard-title">March 2026 — Campaign Snapshot</div>
+        <div class="meta-row"><span class="meta-row-k">Total Reach</span><span class="meta-row-v b">877,180</span></div>
+        <div class="meta-row"><span class="meta-row-k">Total Impressions</span><span class="meta-row-v b">2,028,656</span></div>
+        <div class="meta-row"><span class="meta-row-k">Best Campaign Result</span><span class="meta-row-v g">150,378 engagements</span></div>
+        <div class="meta-row"><span class="meta-row-k">Attribution</span><span class="meta-row-v">7-day click / 1-day view</span></div>
+        <div class="meta-row"><span class="meta-row-k">Bid Strategy</span><span class="meta-row-v gold">Highest Volume</span></div>
+      </div>
+      <div class="meta-dcard">
+        <div class="meta-dcard-title">Full Period Summary · Sep 2025 – Mar 2026</div>
+        <div class="meta-row"><span class="meta-row-k">Total Impressions</span><span class="meta-row-v b">911,569</span></div>
+        <div class="meta-row"><span class="meta-row-k">Total Reach</span><span class="meta-row-v b">478,862</span></div>
+        <div class="meta-row"><span class="meta-row-k">Total Spend</span><span class="meta-row-v gold">₨31,706</span></div>
+        <div class="meta-row"><span class="meta-row-k">Avg Frequency</span><span class="meta-row-v">1.90</span></div>
+        <div class="meta-row"><span class="meta-row-k">Campaigns Tracked</span><span class="meta-row-v g">42 campaign rows</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN BREAKDOWN -->
+  <div style="margin-top:0.5rem;">
+    <div class="section-label" style="margin-bottom:1.2rem;">Active Campaign Breakdown</div>
+    <div class="campaign-cards">
+
+      <div class="c-card">
+        <div class="c-card-tag">Post Engagement</div>
+        <div class="c-card-name">Engagement Campaign #1</div>
+        <div class="c-card-stat">Reach: 178,273 · Impressions: 252,262<br>Results: 150,378 · Cost/Result: ₨0.03</div>
+        <div class="c-status"><div class="c-dot active"></div><span style="color:#4ade80;font-size:0.72rem;">Active</span></div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card-tag">Post Engagement</div>
+        <div class="c-card-name">Engagement Campaign #2</div>
+        <div class="c-card-stat">Reach: 164,639 · Impressions: 205,820<br>Results: 121,723 · Cost/Result: ₨0.04</div>
+        <div class="c-status"><div class="c-dot active"></div><span style="color:#4ade80;font-size:0.72rem;">Active</span></div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card-tag">Post Engagement</div>
+        <div class="c-card-name">Engagement Campaign #3</div>
+        <div class="c-card-stat">Reach: 101,090 · Impressions: 122,963<br>Results: 90,074 · Cost/Result: ₨0.05</div>
+        <div class="c-status"><div class="c-dot active"></div><span style="color:#4ade80;font-size:0.72rem;">Active</span></div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card-tag">Brand Awareness</div>
+        <div class="c-card-name">Faisal Town 2 Commercial</div>
+        <div class="c-card-stat">Reach: 71,902 · Impressions: 86,758<br>Results: 53,706 · Frequency: 1.21</div>
+        <div class="c-status"><div class="c-dot active"></div><span style="color:#4ade80;font-size:0.72rem;">Active</span></div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card-tag">Reach / Awareness</div>
+        <div class="c-card-name">New Awareness Campaign</div>
+        <div class="c-card-stat">Reach: 209,046 · Impressions: 302,282<br>Results: 209,046 · Objective: Reach</div>
+        <div class="c-status"><div class="c-dot paused"></div><span style="color:var(--gold);font-size:0.72rem;">Inactive</span></div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card-tag">Messaging + ThruPlay</div>
+        <div class="c-card-name">Phone CTA + Conversations</div>
+        <div class="c-card-stat">Reach: 25,282 · ThruPlays: 5,938<br>Conversations: 88 · CPR: ₨0.30</div>
+        <div class="c-status"><div class="c-dot active"></div><span style="color:#4ade80;font-size:0.72rem;">Active</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TECH STACK ROW -->
+  <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.6rem;">
+    <span style="background:rgba(24,119,242,0.15);border:1px solid rgba(24,119,242,0.25);color:#7bb8ff;padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Meta Ads Manager</span>
+    <span style="background:rgba(24,119,242,0.15);border:1px solid rgba(24,119,242,0.25);color:#7bb8ff;padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Facebook · Instagram</span>
+    <span style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.25);color:var(--gold);padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Power BI Dashboard</span>
+    <span style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);color:#4ade80;padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Daily Budget ₨281–₨300</span>
+    <span style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(245,242,235,0.6);padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">7-day click · 1-day view attribution</span>
+    <span style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(245,242,235,0.6);padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Highest Volume Bid Strategy</span>
+    <span style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(245,242,235,0.6);padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.72rem;font-family:'DM Mono',monospace;">Pivot Table Breakdowns</span>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-label">Case Studies</div>
+  <div class="section-title">Results That<br>Speak Volumes</div>
+  <p class="section-desc">Each campaign was designed around a specific objective — reach, engagement, or lead generation — with budget-conscious execution.</p>
+
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="case-tag">Post Engagement</div>
+      <div class="case-title">LMAR Real Estate — Engagement Campaigns</div>
+      <p class="case-desc">Ran a series of post engagement campaigns for LMAR Marketing Real Estate, driving massive organic-style engagement at ultra-low cost using Meta's audience targeting.</p>
+      <div class="case-metrics">
+        <div class="metric">
+          <div class="metric-val">84K+</div>
+          <div class="metric-key">Results (Engagements)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">₨0.05</div>
+          <div class="metric-key">Cost Per Engagement</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">30K+</div>
+          <div class="metric-key">Reach</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag orange">Brand Awareness</div>
+      <div class="case-title">Faisal Town 2 — Commercial Awareness</div>
+      <p class="case-desc">Awareness-focused campaign for Faisal Town 2 commercial launch. Maximized brand recall and top-of-funnel reach with visually optimized creatives.</p>
+      <div class="case-metrics">
+        <div class="metric">
+          <div class="metric-val">86K+</div>
+          <div class="metric-key">Impressions</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">71K</div>
+          <div class="metric-key">Reach</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">1.21</div>
+          <div class="metric-key">Frequency</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag gold">Awareness + Messaging</div>
+      <div class="case-title">New Awareness Campaign — Lead Funnel</div>
+      <p class="case-desc">Combined reach and messaging objectives to warm up audiences and drive direct inquiries. Leveraged WhatsApp & Messenger as conversion touchpoints.</p>
+      <div class="case-metrics">
+        <div class="metric">
+          <div class="metric-val">50K+</div>
+          <div class="metric-key">Reach</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">110K</div>
+          <div class="metric-key">Impressions</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">₨1,838</div>
+          <div class="metric-key">Total Spent (PKR)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD SHOWCASE -->
+<section class="dashboard-section" id="dashboard">
+  <div class="section-label">Data-Driven Approach</div>
+  <div class="section-title">Live Campaign<br>Monitoring</div>
+  <p class="section-desc">Every campaign is tracked in real-time via Meta Ads Manager with custom pivot table breakdowns by campaign, ad set, platform, and time period.</p>
+
+  <div class="dashboard-frame">
+    <div class="dash-topbar">
+      <div class="dot" style="background:#ff5f57;"></div>
+      <div class="dot" style="background:#febc2e;"></div>
+      <div class="dot" style="background:#28c840;"></div>
+      <span style="color:rgba(255,255,255,0.4); font-size:0.8rem; margin-left:1rem; font-family:'DM Mono',monospace;">adsmanager.facebook.com — LMAR Portfolio Overview</span>
+    </div>
+    <div class="dash-content">
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-val">89.15K</div>
+          <div class="kpi-lbl">Amount Spent (PKR)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">2M</div>
+          <div class="kpi-lbl">Total Reach</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">2M</div>
+          <div class="kpi-lbl">Total Results</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">₨0.94</div>
+          <div class="kpi-lbl">Cost Per Result</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-box">
+          <div class="chart-title">Amount Spent by Campaign (PKR)</div>
+          <div class="bar-chart">
+            <div class="bar" style="height:100%;"></div>
+            <div class="bar" style="height:55%;"></div>
+            <div class="bar" style="height:38%;"></div>
+            <div class="bar" style="height:28%;"></div>
+            <div class="bar" style="height:22%;"></div>
+            <div class="bar" style="height:18%;"></div>
+            <div class="bar" style="height:15%; background:#c9a84c;"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;font-size:0.65rem;color:var(--mid);">
+            <span style="flex:1;text-align:center;">Eng. 1</span>
+            <span style="flex:1;text-align:center;">Eng. 2</span>
+            <span style="flex:1;text-align:center;">Faisal T</span>
+            <span style="flex:1;text-align:center;">Eng. 3</span>
+            <span style="flex:1;text-align:center;">Aware</span>
+            <span style="flex:1;text-align:center;">Eng. 4</span>
+            <span style="flex:1;text-align:center;">Post</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Campaign Delivery</div>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.91" fill="none" stroke="#0a0a0f" stroke-width="3.5" stroke-dasharray="63 37" stroke-dashoffset="25"/>
+              <circle cx="18" cy="18" r="15.91" fill="none" stroke="#1877f2" stroke-width="3.5" stroke-dasharray="37 63" stroke-dashoffset="-38"/>
+              <text x="18" y="19.5" text-anchor="middle" font-size="5" font-family="Bebas Neue" fill="#0a0a0f">63% Active</text>
+            </svg>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:center;font-size:0.72rem;color:var(--mid);margin-top:0.5rem;">
+            <span>🔵 Active: 63%</span>
+            <span>⚫ Inactive: 37%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <div class="section-title">Services</div>
+  <p class="section-desc">End-to-end performance marketing for brands that want measurable growth, not just impressions.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <div class="service-name">Meta Ads Management</div>
+      <p class="service-desc">Full-funnel campaign setup, audience research, creative testing, and ongoing optimization across Facebook & Instagram.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">Google Ads Campaigns</div>
+      <p class="service-desc">Search, Display, and YouTube campaigns targeted for high-intent buyer audiences in real estate and beyond.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌍</div>
+      <div class="service-name">International Lead Gen</div>
+      <p class="service-desc">Targeting overseas markets including the Netherlands and Gulf for international student and property acquisition.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Analytics & Reporting</div>
+      <p class="service-desc">Custom pivot table dashboards, attribution modeling, and weekly performance reports to align spend with results.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔁</div>
+      <div class="service-name">Funnel Optimization</div>
+      <p class="service-desc">Conversion rate optimization across the full acquisition funnel — from impression to inquiry to close.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <div class="service-name">Social Media Strategy</div>
+      <p class="service-desc">Content strategy and organic social growth that compounds paid ad performance for maximum brand equity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#f0f0f8;">
+  <div class="section-label">Technical Stack</div>
+  <div class="section-title">Expertise &<br>Proficiency</div>
+  <p class="section-desc">Hands-on experience with the tools that power modern performance marketing.</p>
+
+  <div class="skills-grid">
+    <div class="skill-item">
+      <span class="skill-name">Meta Ads Manager</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Facebook / Instagram</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Google Ads</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Audience Research</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">A/B Testing</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Conversion Tracking</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Real Estate Marketing</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:93%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Power BI / Dashboards</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%; background:var(--gold);"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">WhatsApp Marketing</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%; background:#25d366;"></div></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-name">Canva / Creative Design</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%; background:var(--accent2);"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="section-title">Ready to Scale<br>Your Campaigns?</div>
+  <p class="section-desc">Whether you need a Meta Ads partner, data analytics, or a full-stack digital marketing strategy — let's build something that converts.</p>
+
+  <a href="mailto:nasratabid@gmail.com" class="contact-email">nasratabid@gmail.com</a>
+
+  <div class="contact-links" style="margin-top:2.5rem; flex-wrap:wrap; gap:1rem;">
+    <a href="https://www.facebook.com" target="_blank" class="contact-link-card" style="background:rgba(24,119,242,0.15); border:1px solid rgba(24,119,242,0.3);">
+      <svg width="20" height="20" fill="#7bb8ff" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      <span>Facebook</span>
+    </a>
+    <a href="https://www.linkedin.com/in/nasrat-abid" target="_blank" class="contact-link-card" style="background:rgba(10,102,194,0.15); border:1px solid rgba(10,102,194,0.3);">
+      <svg width="20" height="20" fill="#7bb8ff" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      <span>Nasrat Abid | LinkedIn</span>
+    </a>
+    <a href="https://github.com/nasratabid" target="_blank" class="contact-link-card" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);">
+      <svg width="20" height="20" fill="#ccc" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      <span>GitHub Repositories</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Nasrat Abid — Data Analytics & Meta Ads Specialist</span>
+  <span style="font-family:'DM Mono',monospace;">LMAR Marketing Real Estate</span>
+</footer>
+
+</body>
+</html>
